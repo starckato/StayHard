@@ -1,7 +1,7 @@
 // 큐록 · src/features/mandatory/tests.js
 // mergeMandatoryAdditive — 5/9 starckato 데이터 손실 사태 재발 방지 로직 테스트.
 
-import { mergeMandatoryAdditive } from './merge.js';
+import { mergeMandatoryAdditive, removeMandatoryByName } from './merge.js';
 
 const _cases = [];
 function t(name, fn) { _cases.push({ name, fn }); }
@@ -139,6 +139,38 @@ t('merge · 50 existing + 30 new (10 겹침) → 50 + 20 = 70',
     ];
     const r = mergeMandatoryAdditive(existing, newDefs);
     return r.length === 70;
+  });
+
+// ───── removeMandatoryByName — '이후 일정 모두 삭제' 의 제거 규칙 ─────
+const _same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const _B = { type: 'custom', name: 'B', done: true, fail: false, days: [0, 2], _autoSkipped: true };
+const _C = { type: 'custom', name: 'C', done: false, fail: true, end_date: '2027-01-31' };
+const _DIET = { type: 'diet', name: '식단', done: true };
+
+t('remove · 이름이 같은 custom 만 제거 · 나머지 순서와 필드 그대로',
+  () => _same(removeMandatoryByName([_DIET, _B, { type: 'custom', name: 'A' }, _C], 'A'), [_DIET, _B, _C]));
+t('remove · 같은 이름이라도 derived 는 보존',
+  () => _same(removeMandatoryByName([_DIET, { type: 'custom', name: '식단' }], '식단'), [_DIET]));
+t('remove · type 없는 레거시는 이름이 같으면 제거, 다르면 보존',
+  () => _same(removeMandatoryByName([{ name: 'A' }, { name: 'B', done: true }], 'A'), [{ name: 'B', done: true }]));
+t('remove · 마지막 1개 → 빈 배열',
+  () => _same(removeMandatoryByName([{ type: 'custom', name: 'A' }], 'A'), []));
+t('remove · 없는 이름 → 동일 내용',
+  () => _same(removeMandatoryByName([_B, _C], 'A'), [_B, _C]));
+t('remove · 이름이 비면 아무것도 제거하지 않음',
+  () => _same(removeMandatoryByName([{ type: 'custom' }, _B], undefined), [{ type: 'custom' }, _B]));
+t('remove · null/undefined 입력 → 빈 배열',
+  () => _same(removeMandatoryByName(null, 'A'), []) && _same(removeMandatoryByName(undefined, 'A'), []));
+t('remove · 원본 불변',
+  () => {
+    const src = [{ type: 'custom', name: 'A' }, _B];
+    const r = removeMandatoryByName(src, 'A');
+    return r !== src && src.length === 2 && src[0].name === 'A';
+  });
+t('remove · 멱등',
+  () => {
+    const once = removeMandatoryByName([{ type: 'custom', name: 'A' }, _B], 'A');
+    return _same(removeMandatoryByName(once, 'A'), once);
   });
 
 // ───── Runner ────────────────────────────────────────

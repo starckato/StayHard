@@ -64,23 +64,23 @@
      외부 link 2개 제거 → render-blocking CSS 요청 -2. trainer.html 등은 여전히 link. -->
 <!-- Perf (2026-05-25): 남은 sync CSS 도 모두 async — splash 가 1.6s 가리는 동안 모두 로드 완료.
      FOUC 위험 거의 없음 + render-blocking 0 → splash 즉시 paint. -->
-<link href="/src/styles/states.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/components.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/icons.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="/src/styles/states.css?v=d01c2d62" rel="stylesheet"><link href="/src/styles/components.css?v=d01c2d62" rel="stylesheet"><link href="/src/styles/icons.css?v=d01c2d62" rel="stylesheet"></noscript>
+<link href="/src/styles/states.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/components.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/icons.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="/src/styles/states.css?v=a996818e" rel="stylesheet"><link href="/src/styles/components.css?v=a996818e" rel="stylesheet"><link href="/src/styles/icons.css?v=a996818e" rel="stylesheet"></noscript>
 <!-- Feature folder CSS — 한 폴더 = 한 기능 컨벤션 (ARCHITECTURE.md).
      Perf (2026-05-25): media="print" + onload swap 으로 async 로딩 → 초기 paint 차단 X.
      splash 가 1.6s+ 표시되므로 그 사이 모두 로드되어 FOUC 위험 거의 없음. -->
-<link href="/src/features/targets/targets.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dashboards/dash.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/cubes/cubes-ui.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/date-heatmap/date-heatmap.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dev-inspector/dev-inspector.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/water/water.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/sticky-header/sticky-header.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/status-band/status-band.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/mountain/mountain.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/workout-session/workout-session.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/targets/targets.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dashboards/dash.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/cubes/cubes-ui.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/date-heatmap/date-heatmap.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dev-inspector/dev-inspector.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/water/water.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/sticky-header/sticky-header.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/status-band/status-band.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/mountain/mountain.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/workout-session/workout-session.css?v=a996818e" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* :root 토큰은 src/styles/tokens.{shared,dark}.css 로 이전됨 (Phase 0).
    index.html 은 다크 팔레트 사용. 추가 sub-palette (--radius-sm 등 legacy) 가
@@ -1500,7 +1500,7 @@ svg.bni-icon{color:inherit;transition:color .15s,transform .2s cubic-bezier(.2,.
      app.js bundle → supabase ESM 포함 (2026-05-25 perf), inline body scripts 가 의존하므로 sync. -->
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="/dist/app.js?v=d01c2d62"></script>
+<script src="/dist/app.js?v=a996818e"></script>
 
 <script>
   // QROK Splash — 앱 ready 까지 대기 후 fade out. 좌측 상단/중앙 loading 스피너 가림.
@@ -12876,9 +12876,23 @@ function delMand(i){
   };
   document.getElementById('del-mand-future').onclick=()=>{
     sheet.remove();
-    log.mandatory.splice(i,1);
+    // 대상(이름·날짜·사용자)을 클릭 시점에 고정 — 저장 중 화면을 옮겨도 다른 날짜 목록이 섞이지 않는다.
+    const name=removed.name,skipKey=selectedKey,userId=CU&&CU.id;
+    const fallbackDefs=loadRoutineDefinitions().catch(()=>null); // splice 전 목록 (routine_defs 없는 구 계정용)
+    // log 가 전날을 가리키는 경우가 있어 인덱스 대신 클릭한 날짜의 목록에서 찾아 뺀다.
+    log=logCache[skipKey]||log;
+    const at=log.mandatory.includes(removed)?log.mandatory.indexOf(removed):log.mandatory.findIndex(m=>m&&m.name===name&&(!m.type||m.type==='custom'));
+    if(at>=0)log.mandatory.splice(at,1);
     renderMandatory();
-    saveLog(selectedKey).then(()=>{propagateMandatoryDefs(log.mandatory);syncProfileRoutineDefs();});
+    saveLog(skipKey)
+      .then(()=>window.sh.mandatory.removeRoutineFromFuture({sb,userId,name,skipKey,logCache,fallbackDefs,onDefsSaved:defs=>{if(CP)CP.routine_defs=defs;}}))
+      .then(({failed,okKeys})=>{
+        _saveSnapshot(); // 새로고침 시 옛 스냅샷에서 지운 루틴이 되살아나지 않게
+        // 날짜 이동 중 loadLog(전날)가 log 를 다른 날짜로 바꿔둘 수 있어, 열린 날짜의 캐시로 맞춘 뒤 그린다.
+        if(okKeys.includes(selectedKey)){log=logCache[selectedKey]||log;renderMandatory();}
+        if(failed)throw new Error(failed+'건 실패');
+      })
+      .catch(e=>{console.warn('[delMand]',e?.message||e);showToast('삭제 실패 — 네트워크 문제일 수 있어요. 다시 시도해주세요.');});
   };
   document.getElementById('del-mand-cancel').onclick=()=>sheet.remove();
   sheet.onclick=(e)=>{if(e.target===sheet)sheet.remove();};
@@ -13144,64 +13158,6 @@ function _legacyMergeFallback(existing,customDefs){
   });
   existingCustoms.forEach(ec=>{if(!seenNames.has(ec.name))mergedCustoms.push(ec);});
   return [...existingDerived,...mergedCustoms];
-}
-
-// DELETE propagate — 미래 14일 mandatory 를 현재 defs 로 전체 교체 (의도된 destructive).
-// '이후 일정 모두 삭제' 옵션이 호출. saveMandatory 는 사용하지 말 것 (additive 사용).
-async function propagateMandatoryDefs(defs){
-  if(!defs||!defs.length||!CU)return;
-  // Only propagate custom routines — derived (diet/workout/todos) are seeded automatically
-  // per-day by ensureMandatorySchema, never stored as definitions.
-  const customDefs=defs.filter(d=>d&&d.type==='custom'&&d.name);
-  if(!customDefs.length)return;
-  const defsList=customDefs.map(d=>({type:'custom',name:d.name,days:d.days||[0,1,2,3,4,5,6],_scoreType:d._scoreType||null,end_date:d.end_date||null}));
-  const today=new Date();today.setHours(0,0,0,0);
-
-  // 오늘 ~ 14일 후까지 upsert (과거는 건드리지 않음)
-  const dates=[];
-  for(let i=0;i<=14;i++){
-    const d=new Date(today);d.setDate(today.getDate()+i);
-    dates.push(dkey(d));
-  }
-
-  // 각 날짜를 순차적으로 처리
-  for(const k of dates){
-    if(k===selectedKey)continue; // 현재 날짜는 이미 저장됨
-
-    // 1) 메모리 캐시 업데이트
-    if(logCache[k]){
-      const existing=logCache[k];
-      existing.mandatory=defsList.map(def=>{
-        const et=existing.mandatory?.find(m=>m.name===def.name);
-        return{name:def.name,done:et?.done||false,fail:et?.fail||false,days:def.days,_scoreType:def._scoreType,end_date:def.end_date};
-      });
-    }
-
-    // 2) DB upsert — mandatory만 교체, 나머지 컬럼은 건드리지 않음
-    // DB에 해당 날짜 레코드가 있으면 mandatory 업데이트, 없으면 새로 생성
-    try{
-      const{data:existing}=await sb.from('daily_logs')
-        .select('mandatory')
-        .eq('user_id',CU.id)
-        .eq('log_date',k)
-        .maybeSingle();
-
-      // Preserve derived items from existing record; merge custom defs with existing done/fail state
-      const existingDerived=(existing?.mandatory||[]).filter(m=>m&&m.type&&m.type!=='custom');
-      const mergedCustoms=defsList.map(def=>{
-        const et=(existing?.mandatory||[]).find(m=>m&&m.type==='custom'&&m.name===def.name);
-        return{type:'custom',name:def.name,done:et?.done||false,fail:et?.fail||false,days:def.days,_scoreType:def._scoreType,end_date:def.end_date};
-      });
-      const mergedMandatory=[...existingDerived,...mergedCustoms];
-
-      await sb.from('daily_logs').upsert(
-        {user_id:CU.id,log_date:k,mandatory:mergedMandatory},
-        {onConflict:'user_id,log_date'}
-      );
-    }catch(e){
-      console.warn('propagate failed for',k,e.message);
-    }
-  }
 }
 
 // ── 2026-06-08: orphan routine 일괄 정리 admin 도구 ──

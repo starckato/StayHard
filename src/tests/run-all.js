@@ -3,7 +3,7 @@
 //
 // 모든 pure unit test 를 순서대로 실행 + 종합 결과 리포트.
 
-export function runAllTests() {
+export async function runAllTests() {
   const suites = [
     { name: 'Cubes Judge',    fn: typeof window !== 'undefined' && window.runCubeTests },
     { name: 'Returner Grace', fn: typeof window !== 'undefined' && window.runReturnerTests },
@@ -17,6 +17,7 @@ export function runAllTests() {
     { name: 'Volume Delta',   fn: typeof window !== 'undefined' && window.runVolumeDeltaTests },
     { name: 'Metrics EVT',    fn: typeof window !== 'undefined' && window.runMetricsTests },
     { name: 'Mandatory Merge',fn: typeof window !== 'undefined' && window.runMandatoryTests },
+    { name: 'Mandatory Remove Future', fn: typeof window !== 'undefined' && window.runRemoveFutureTests },
     { name: 'Status Band',    fn: typeof window !== 'undefined' && window.runStatusBandTests },
     { name: 'Targets',        fn: typeof window !== 'undefined' && window.runTargetsTests },
     { name: 'Volume (단일정의)', fn: typeof window !== 'undefined' && window.runVolumeTests },
@@ -35,7 +36,7 @@ export function runAllTests() {
       continue;
     }
     try {
-      const r = s.fn();
+      const r = await s.fn();
       const pass = r.pass || 0;
       const fail = r.fail || 0;
       const total = r.total || (pass + fail);

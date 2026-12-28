@@ -8,7 +8,7 @@
 //   log, saveNow, queueSave, recomputeCubesHook, addScore, SCORE_EVENTS,
 //   showWin, showScoreGain, showToast, esc, bounceEl, _tryMicroReward,
 //   checkPerfectDay, updateTasksBadge, setExclusiveCard, openModal, closeModal,
-//   renderMandatory, propagateMandatoryDefs.
+//   renderMandatory, propagateMandatoryDefsAdditive.
 //
 // 인라인 onclick="fn()" 은 그대로 유지 — main.js 가 window 에 spread.
 

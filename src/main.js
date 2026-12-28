@@ -54,6 +54,7 @@ import * as notifOptIn from './features/notif/opt-in-scheduler.js';
 import * as volumeDelta from './features/volume-delta/index.js';
 import * as targets from './features/targets/index.js';
 import * as mandatoryMerge from './features/mandatory/merge.js';
+import * as mandatoryRemoveFuture from './features/mandatory/remove-future.js';
 
 // ─── Tests — dev 전용 (build-time dead-code 제거) ───────
 // __DEV__ 는 esbuild define 으로 production 빌드시 false. `if (false) {...}` 안의
@@ -73,6 +74,7 @@ if (__DEV__) {
   import('./features/volume-delta/tests.js');
   import('./features/metrics/tests.js');
   import('./features/mandatory/tests.js');
+  import('./features/mandatory/remove-future.tests.js');
   import('./features/status-band/tests.js');
   import('./tests/run-all.js');
 }
@@ -141,7 +143,7 @@ window.sh.exempt = exempt;
 window.sh.deeplink = deeplink;
 window.sh.notifOptIn = notifOptIn;
 window.sh.volumeDelta = volumeDelta;
-window.sh.mandatory = mandatoryMerge;
+window.sh.mandatory = { ...mandatoryMerge, ...mandatoryRemoveFuture };
 // Shortcut globals for inline use
 window.FF = flags;
 window.logEvent = metrics.logEvent;

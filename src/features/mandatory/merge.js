@@ -54,3 +54,17 @@ export function mergeMandatoryAdditive(existingMandatory, newDefs) {
   // 3) derived (diet/workout/todos 같은 type) 는 그대로
   return [...existingDerived, ...mergedCustoms];
 }
+
+/**
+ * 이름이 같은 custom(또는 type 없는 레거시) 루틴만 제거한 새 배열을 돌려준다.
+ * 같은 이름의 derived 와 나머지 항목은 순서·필드 그대로.
+ *
+ * @param {Array|null|undefined} list — mandatory 또는 routine_defs
+ * @param {string} name               — 제거할 루틴 이름 (비어 있으면 아무것도 제거하지 않음)
+ * @returns {Array}
+ */
+export function removeMandatoryByName(list, name) {
+  if (!Array.isArray(list)) return [];
+  if (!name) return [...list];
+  return list.filter(m => !(m && m.name === name && (!m.type || m.type === 'custom')));
+}
