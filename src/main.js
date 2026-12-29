@@ -9,6 +9,7 @@ import { sb } from './lib/supabase.js';
 import * as analytics from './lib/analytics.js';
 import * as mealPhoto from './lib/meal-photo.js';
 import * as cheat from './lib/cheat.js';
+import * as workoutsSync from './lib/workouts-sync.js';  // saveLog 병합·백업 복원 — inline 코드가 window.* 로 사용
 import * as volume from './lib/volume.js';  // 볼륨 단일 정의 — inline 코드가 window.dayVolume/sessionVolume 사용
 
 import * as toast from './ui/toast.js';
@@ -68,6 +69,7 @@ if (__DEV__) {
   import('./lib/cheat.tests.js');
   import('./lib/tier.tests.js');
   import('./lib/date.tests.js');
+  import('./lib/workouts-sync.tests.js');
   import('./features/activation/first-cube.tests.js');
   import('./features/notif/opt-in-scheduler.tests.js');
   import('./features/volume-delta/tests.js');
@@ -86,7 +88,7 @@ import './features/dev-inspector/index.js';
 
 Object.assign(
   window,
-  date, tier, icons, env, analytics, mealPhoto, cheat, volume, toast,
+  date, tier, icons, env, analytics, mealPhoto, cheat, volume, workoutsSync, toast,
   scoreEvents, mottos, exercises, muscle, rewardMessages, pushupCV,
   stats, onboarding, weight, rewards, dateHeatmap,
   targets, cubesUiEvents, water, stickyHeader, statusBand

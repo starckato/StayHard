@@ -10,6 +10,8 @@
 // 추출 안 된 형제 함수들 (recomputeCubesHook / renderCardCubes / renderCubeStack /
 // getCubeCounts 등) 는 index.html 에 잔존. 다음 단계에서 분리.
 
+import { cloneWorkouts } from '../../lib/workouts-sync.js';
+
 // ─────────────────────────────────────────────────────────────
 // 1. Constants (color copy + timing + score points)
 // ─────────────────────────────────────────────────────────────
@@ -420,6 +422,7 @@ export async function runDailyCubeRecap() {
             weight: data.weight !== null ? parseFloat(data.weight) : null,
             water_cups: data.water_cups || 0,
             meals: data.meals || [], workouts: data.workouts || [],
+            _woBase: cloneWorkouts(data.workouts),
             mandatory: data.mandatory || [], targets: data.targets || [],
             _ptsLog: data.points_log || [],
             cubes: data.cubes || null,

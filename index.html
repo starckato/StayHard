@@ -64,23 +64,23 @@
      외부 link 2개 제거 → render-blocking CSS 요청 -2. trainer.html 등은 여전히 link. -->
 <!-- Perf (2026-05-25): 남은 sync CSS 도 모두 async — splash 가 1.6s 가리는 동안 모두 로드 완료.
      FOUC 위험 거의 없음 + render-blocking 0 → splash 즉시 paint. -->
-<link href="/src/styles/states.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/components.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/icons.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="/src/styles/states.css?v=d01c2d62" rel="stylesheet"><link href="/src/styles/components.css?v=d01c2d62" rel="stylesheet"><link href="/src/styles/icons.css?v=d01c2d62" rel="stylesheet"></noscript>
+<link href="/src/styles/states.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/components.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/icons.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="/src/styles/states.css?v=e67beaa6" rel="stylesheet"><link href="/src/styles/components.css?v=e67beaa6" rel="stylesheet"><link href="/src/styles/icons.css?v=e67beaa6" rel="stylesheet"></noscript>
 <!-- Feature folder CSS — 한 폴더 = 한 기능 컨벤션 (ARCHITECTURE.md).
      Perf (2026-05-25): media="print" + onload swap 으로 async 로딩 → 초기 paint 차단 X.
      splash 가 1.6s+ 표시되므로 그 사이 모두 로드되어 FOUC 위험 거의 없음. -->
-<link href="/src/features/targets/targets.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dashboards/dash.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/cubes/cubes-ui.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/date-heatmap/date-heatmap.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dev-inspector/dev-inspector.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/water/water.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/sticky-header/sticky-header.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/status-band/status-band.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/mountain/mountain.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/workout-session/workout-session.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/targets/targets.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dashboards/dash.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/cubes/cubes-ui.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/date-heatmap/date-heatmap.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dev-inspector/dev-inspector.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/water/water.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/sticky-header/sticky-header.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/status-band/status-band.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/mountain/mountain.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/workout-session/workout-session.css?v=e67beaa6" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* :root 토큰은 src/styles/tokens.{shared,dark}.css 로 이전됨 (Phase 0).
    index.html 은 다크 팔레트 사용. 추가 sub-palette (--radius-sm 등 legacy) 가
@@ -1500,7 +1500,7 @@ svg.bni-icon{color:inherit;transition:color .15s,transform .2s cubic-bezier(.2,.
      app.js bundle → supabase ESM 포함 (2026-05-25 perf), inline body scripts 가 의존하므로 sync. -->
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="/dist/app.js?v=d01c2d62"></script>
+<script src="/dist/app.js?v=e67beaa6"></script>
 
 <script>
   // QROK Splash — 앱 ready 까지 대기 후 fade out. 좌측 상단/중앙 loading 스피너 가림.
@@ -6081,7 +6081,7 @@ async function checkYesterdayReminder(){
   let yl=logCache[yk];
   if(!yl){
     const{data}=await sb.from('daily_logs').select('*').eq('user_id',CU.id).eq('log_date',yk).maybeSingle();
-    if(data){yl=data;logCache[yk]=data;}
+    if(data){yl=data;yl._woBase=cloneWorkouts(data.workouts);logCache[yk]=data;}
   }
 
   if(!yl)return;
@@ -6574,6 +6574,7 @@ async function _prefetchWeekLogs(){
   if(!keys.length)return;
   try{
     const from=toISO(keys[0]),to=toISO(keys[keys.length-1]);
+    const saveMark=saveTracker.mark();
     const{data,error}=await sb.from('daily_logs')
       .select('log_date,weight,water_cups,meals,workouts,mandatory,targets,points_log,cubes')
       .eq('user_id',CU.id)
@@ -6585,7 +6586,7 @@ async function _prefetchWeekLogs(){
         const k=d.log_date?d.log_date.slice(0,10):null;
         if(!k)return;
         // 저장 대기 중인 날짜는 DB 데이터로 덮어쓰지 않음 — 데이터 유실 방지
-        const hasPendingSave=_dirtyKeys.has(k)||(_saveInFlight&&k===selectedKey);
+        const hasPendingSave=_dirtyKeys.has(k)||(_saveInFlight&&k===selectedKey)||saveTracker.isBusy(k,saveMark);
         if(hasPendingSave)return;
         // 실제 데이터 있으면 덮어쓰기 (단, 이미 캐시에 _ptsLog가 있으면 유지)
         const existing=logCache[k];
@@ -6594,6 +6595,7 @@ async function _prefetchWeekLogs(){
           water_cups:d.water_cups||0,
           meals:d.meals||[],
           workouts:d.workouts||[],
+          _woBase:cloneWorkouts(d.workouts),
           mandatory:(d.mandatory&&d.mandatory.length>0)?d.mandatory:(existing?.mandatory||[]),
           targets:d.targets||[],
           _ptsLog:existing?._ptsLog||d.points_log||[],
@@ -6675,11 +6677,12 @@ async function _recoverPendingSaves(){
       try{
         const data=JSON.parse(localStorage.getItem(bk)||'null');
         if(!data)continue;
-        // 메모리 캐시에 반영 후 저장
-        if(!logCache[dateKey]||!_hasRealData(logCache[dateKey]))logCache[dateKey]=data;
-        await saveLog(dateKey,true);
-        localStorage.removeItem(bk);
-        console.log('[recovery] pendingSave 복원 완료:',dateKey);
+        if(_dirtyKeys.has(dateKey)||saveTracker.isPending(dateKey))continue; // 저장 대기·진행 중 — 백업은 남긴다
+        // 메모리 캐시에 반영 후 저장. 운동은 백업의 편집을 살리고, 그 외 컬럼은 캐시에 데이터가 있으면 캐시 우선.
+        const cur=logCache[dateKey];
+        logCache[dateKey]={...(_hasRealData(cur)?cur:data),...restoreBackupWorkouts(data,cur)};
+        if(dateKey===selectedKey){log=logCache[dateKey];renderWorkouts();}
+        await saveLog(dateKey,true); // 백업은 saveLog 가 성공했을 때만 지운다
       }catch(e){console.warn('[recovery] pendingSave 복원 실패:',dateKey,e);}
     }
   }catch(e){console.warn('[recovery] pendingSave 복구 오류:',e);}
@@ -6999,7 +7002,8 @@ async function loadLog(key,force=false){
   if(force&&(_dirtyKeys.has(key)||_saveInFlight)){log=logCache[key]||log;return;}
   // Timeout after 8s to prevent infinite loading
   const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000));
-  let data=null;try{const res=await Promise.race([sb.from('daily_logs').select('*').eq('user_id',CU.id).eq('log_date',key).maybeSingle(),timeout]);data=res.data;}catch(e){
+  const saveMark=saveTracker.mark();
+  let data=null,loadErr=null;try{const res=await Promise.race([sb.from('daily_logs').select('*').eq('user_id',CU.id).eq('log_date',key).maybeSingle(),timeout]);data=res.data;loadErr=res.error;}catch(e){
     console.warn('loadLog timeout/error:',e);
     if(logCache[key])log=logCache[key];
     return;
@@ -7007,6 +7011,7 @@ async function loadLog(key,force=false){
   // _saveInFlight 도 확인 — _flushSave 가 저장 시작 시 _dirtyKeys 를 비우므로,
   // 저장 진행 중 도착한 fetch 가 이 체크만으로는 통과해 구식 스냅샷으로 롤백됨 (데이터 유실 경합)
   if(_dirtyKeys.has(key)||_saveInFlight){log=logCache[key]||log;return;}
+  if(logCache[key]&&saveTracker.isBusy(key,saveMark)){log=logCache[key];return;}
   if(data){
     let meals=data.meals||[];
     if(!meals.length){
@@ -7019,6 +7024,7 @@ async function loadLog(key,force=false){
     let mandatory=data.mandatory&&data.mandatory.length>0?data.mandatory:null;
     if(!mandatory){const defs=await loadRoutineDefinitions();mandatory=defs.map(r=>({...r,done:false}));/* 2026-07-31 데이터안전: 빈 루틴은 빈 채로 — DEFAULT_MAND 자동주입 제거 */}
     const l={weight:data.weight!==null?parseFloat(data.weight):null,muscle_mass:data.muscle_mass!=null?parseFloat(data.muscle_mass):null,body_fat_pct:data.body_fat_pct!=null?parseFloat(data.body_fat_pct):null,water_cups:data.water_cups||0,meals,workouts:data.workouts||[],mandatory,targets:data.targets||[],_ptsLog:data.points_log||[],cubes:data.cubes||null};
+    l._woBase=cloneWorkouts(data.workouts); // 서버 확인값 — saveLog 의 workouts 전송·병합 기준
     // T1-1 fix #3: load 시 baseline snapshot — saveLog 의 shrink 감지 기준.
     l._loadedSnap={mandatory:JSON.parse(JSON.stringify(l.mandatory||[])),meals:JSON.parse(JSON.stringify(l.meals||[])),workouts:JSON.parse(JSON.stringify(l.workouts||[])),targets:JSON.parse(JSON.stringify(l.targets||[]))};
     logCache[key]=l;log=l;
@@ -7027,6 +7033,7 @@ async function loadLog(key,force=false){
     const l=emptyLog(true);
     if(routineDefs.length>0)l.mandatory=routineDefs.map(r=>({...r,done:false}));
     else l.mandatory=[]; /* 2026-07-31 데이터안전: 새 날짜에 DEFAULT_MAND 주입 금지 */
+    if(!loadErr)l._woBase=[]; // 행 없음이 확인된 경우만
     logCache[key]=l;log=l;
   }
 }
@@ -7078,6 +7085,7 @@ async function _flushSave(){
   _saveInFlight=true;
   _saveQueued=false;
   const keys=[..._dirtyKeys];
+  keys.forEach(saveTracker.begin); // 차례를 기다리는 날짜도 복구·재조회가 건드리지 않게
   _dirtyKeys.clear();
   try{
     for(const k of keys){await saveLog(k, true);}
@@ -7093,6 +7101,7 @@ async function _flushSave(){
       _flushRetryCount=0;
     }
   }finally{
+    keys.forEach(saveTracker.end);
     _saveInFlight=false;
     if(_saveQueued){
       _saveQueued=false;
@@ -7405,7 +7414,7 @@ async function saveLog(key,silent=false){
     weight:l.weight,water_cups:l.water_cups,
     muscle_mass:l.muscle_mass||null,
     body_fat_pct:l.body_fat_pct||null,
-    meals:l.meals||[],workouts:l.workouts||[],
+    meals:l.meals||[],
     mandatory:l.mandatory||[],targets:l.targets||[]
   };
   p.points_log=l._ptsLog||[];
@@ -7413,41 +7422,65 @@ async function saveLog(key,silent=false){
   // 30초 timeout — 모바일 네트워크 변동 마진. AbortController 로 정확한 cancel.
   // 지수 backoff retry (3회까지). 모든 retry 실패 시 localStorage 백업.
   const TIMEOUT_MS = 30000;
-  const _upsertOnce = async () => {
+  const _withTimeout = async (run) => {
     const ctrl = new AbortController();
     const timer = setTimeout(()=>ctrl.abort(), TIMEOUT_MS);
     try{
-      const res = await sb.from('daily_logs').upsert(p,{onConflict:'user_id,log_date'}).abortSignal(ctrl.signal);
-      clearTimeout(timer);
+      const res = await run(ctrl.signal);
       if(res.error) throw new Error(res.error.message||'pgrst error');
-      return true;
-    }catch(e){
+      return res.data;
+    }finally{
       clearTimeout(timer);
-      throw e;
     }
+  };
+  // workouts 는 유저가 바꿨을 때만, 직전에 읽은 서버 값과 병합해서 보낸다 (src/lib/workouts-sync.js).
+  // 조회 실패는 throw — 병합 없이 workouts 를 쓰지 않는다. 반환: 실제로 보낸 병합 결과 또는 null.
+  const _upsertOnce = async () => {
+    let merged = null;
+    if(shouldSendWorkouts(l.workouts, l._woBase)){
+      const row = await _withTimeout(s=>sb.from('daily_logs').select('workouts').eq('user_id',p.user_id).eq('log_date',key).abortSignal(s).maybeSingle());
+      merged = mergeServerWorkouts(l.workouts, l._woBase, row&&row.workouts);
+    }
+    const body = merged ? {...p, workouts:merged.workouts} : p;
+    await _withTimeout(s=>sb.from('daily_logs').upsert(body,{onConflict:'user_id,log_date'}).abortSignal(s));
+    return merged;
   };
   // 3회 재시도 (1s → 3s → 8s 백오프)
   const delays = [0, 1000, 3000];
   let lastErr = null;
-  for(let attempt=0; attempt<3; attempt++){
-    if(delays[attempt]>0) await new Promise(r=>setTimeout(r, delays[attempt]));
-    try{
-      await _upsertOnce();
-      if(!silent) try{ updateHeaderStatus(); }catch(_){}
-      try{ _saveSnapshot(); }catch(_){}
-      // 이전에 실패 백업 있었다면 클리어
-      try{ localStorage.removeItem('pendingSave_'+key); }catch(_){}
-      return;
-    }catch(e){
-      lastErr = e;
-      console.warn('[saveLog] attempt '+(attempt+1)+'/3 fail:', e.message);
-    }
-  }
-  // 3회 모두 실패 — localStorage 백업 + 백그라운드 재시도 큐
+  saveTracker.begin(key);
   try{
-    localStorage.setItem('pendingSave_'+key, JSON.stringify(logCache[key]));
-    if(!silent) showToast('저장 실패 — 임시 저장됨. 자동 재시도 중');
-  }catch(_){}
+    for(let attempt=0; attempt<3; attempt++){
+      if(delays[attempt]>0) await new Promise(r=>setTimeout(r, delays[attempt]));
+      try{
+        const merged = await _upsertOnce();
+        // 저장 중 캐시 객체가 바뀌었으면 건드리지 않는다. 추가분과 기준값은 항상 함께 갱신.
+        if(merged && logCache[key]===l){
+          const synced = mergeServerWorkouts(l.workouts, null, merged.added);
+          l._woBase = merged.workouts;
+          if(synced.added.length){
+            l.workouts = [...(l.workouts||[]), ...synced.added]; // 기존 항목은 객체 그대로 (열린 화면이 참조 중)
+            if(key===selectedKey) try{ renderWorkouts(); }catch(e){ console.warn('[saveLog] render', e); }
+          }
+        }
+        if(!silent) try{ updateHeaderStatus(); }catch(_){}
+        try{ _saveSnapshot(); }catch(_){}
+        // 이전에 실패 백업 있었다면 클리어
+        try{ localStorage.removeItem('pendingSave_'+key); }catch(_){}
+        return;
+      }catch(e){
+        lastErr = e;
+        console.warn('[saveLog] attempt '+(attempt+1)+'/3 fail:', e.message);
+      }
+    }
+    // 3회 모두 실패 — localStorage 백업 + 백그라운드 재시도 큐
+    try{
+      localStorage.setItem('pendingSave_'+key, JSON.stringify(l));
+      if(!silent) showToast('저장 실패 — 임시 저장됨. 자동 재시도 중');
+    }catch(_){}
+  }finally{
+    saveTracker.end(key);
+  }
   // 60초 후 background flush — 네트워크 회복했을 가능성
   setTimeout(()=>{ try{ flushPendingSaves(); }catch(_){} }, 60000);
   console.error('[saveLog] all 3 attempts failed:', lastErr && lastErr.message);
@@ -7469,8 +7502,10 @@ async function flushPendingSaves(){
       const dataKey = lsk.slice('pendingSave_'.length);
       const raw = localStorage.getItem(lsk);
       if(!raw) continue;
+      if(_dirtyKeys.has(dataKey)||saveTracker.isPending(dataKey)) continue; // 저장 대기·진행 중 — 백업은 남긴다
       const cached = JSON.parse(raw);
-      logCache[dataKey] = cached;
+      logCache[dataKey] = {...cached, ...restoreBackupWorkouts(cached, logCache[dataKey])};
+      if(dataKey===selectedKey){ log=logCache[dataKey]; renderWorkouts(); }
       await saveLog(dataKey, true);
       // saveLog 성공 시 자동 removeItem
     }catch(e){ console.warn('[pending-flush]', lsk, e.message); }
@@ -10839,7 +10874,7 @@ function renderWssRoutineTiles(){
     let found=null;
     for(const k of keys){
       const sess=((logCache[k]&&logCache[k].workouts)||[]).filter(w=>w.type==='gym'&&(w.exercises||[]).length);
-      if(sess.length){found=sess[sess.length-1];found._k=k;break;}
+      if(sess.length){found={...sess[sess.length-1],_k:k};break;}
     }
     if(found){
       const names=(found.exercises||[]).map(e=>e.name);

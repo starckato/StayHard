@@ -15,6 +15,7 @@
 
 import { sb } from '../../lib/supabase.js';
 import { dkey } from '../../lib/date.js';
+import { cloneWorkouts, saveTracker } from '../../lib/workouts-sync.js';
 
 // Module-local state
 let dhLogs = {};
@@ -262,6 +263,7 @@ async function fetchHeatmapRange(dates) {
   if (!dates || !dates.length || !window.CU) return;
   const from = dkey(dates[0]);
   const to = dkey(dates[dates.length - 1]);
+  const saveMark = saveTracker.mark();
   const { data } = await sb.from('daily_logs')
     .select('log_date,weight,water_cups,meals,workouts,mandatory,targets,cubes')
     .eq('user_id', window.CU.id)
@@ -270,7 +272,7 @@ async function fetchHeatmapRange(dates) {
   if (!data) return;
   data.forEach(d => {
     const nk = window.normKey(d.log_date);
-    if (window._dirtyKeys && window._dirtyKeys.has(nk)) {
+    if ((window._dirtyKeys && window._dirtyKeys.has(nk)) || saveTracker.isBusy(nk, saveMark)) {
       if (window.logCache[nk]) dhLogs[nk] = JSON.parse(JSON.stringify(window.logCache[nk]));
       return;
     }
@@ -283,7 +285,10 @@ async function fetchHeatmapRange(dates) {
       targets: d.targets || [],
       cubes: d.cubes || null,
     };
-    window.logCache[nk] = Object.assign({}, window.logCache[nk] || {}, parsed);
+    const prev = window.logCache[nk];
+    window.logCache[nk] = Object.assign({}, prev || {}, parsed, { _woBase: cloneWorkouts(d.workouts) });
+    // 보고 있는 날짜면 log 도 새 객체로 — 옛 객체에 남으면 이후 운동 삭제가 저장되지 않는다
+    if (prev && window.log === prev) window.log = window.logCache[nk];
     dhLogs[nk] = JSON.parse(JSON.stringify(parsed));
   });
 }

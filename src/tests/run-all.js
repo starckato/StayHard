@@ -20,6 +20,7 @@ export function runAllTests() {
     { name: 'Status Band',    fn: typeof window !== 'undefined' && window.runStatusBandTests },
     { name: 'Targets',        fn: typeof window !== 'undefined' && window.runTargetsTests },
     { name: 'Volume (단일정의)', fn: typeof window !== 'undefined' && window.runVolumeTests },
+    { name: 'Workouts Sync',  fn: typeof window !== 'undefined' && window.runWorkoutsSyncTests },
   ];
 
   console.log('═══════════════════════════════════════════════');
