@@ -2,7 +2,7 @@
 // 앱 저장이 서버가 넣은 운동을 지우지 않고, 유저가 지운 숙제를 되살리지 않는지 검증 (C-019).
 
 import {
-  cloneWorkouts, shouldSendWorkouts, mergeServerWorkouts, restoreBackupWorkouts, createSaveTracker,
+  cloneWorkouts, shouldSendWorkouts, mergeServerWorkouts, restoreBackupWorkouts, keepBackupEdits, createSaveTracker,
 } from './workouts-sync.js';
 
 const _cases = [];
@@ -123,6 +123,21 @@ t('복원 · 입력 원본 불변', () => {
   const r = restoreBackupWorkouts(b, c);
   r.workouts[0].status = 'x'; r._woBase[0].status = 'x';
   return r.workouts.length === 2 && JSON.stringify([b, c]) === before;
+});
+
+// ───── 시작 복구가 또 실패했을 때의 백업 ─────────────────
+t('백업 유지 · 복구 실패 시 운동 외 백업 편집(물)을 캐시 값으로 덮지 않음', () => {
+  const backup = { water_cups: 5, meals: [1], ...log([own()], [own(), hw()]) };
+  const cache = { water_cups: 0, meals: [], ...log([own()], [own(), hw(), act()]) };
+  const r = keepBackupEdits(backup, cache, cache);
+  return r.water_cups === 5 && eq(r.meals, [1]) && eq(r.workouts, cache.workouts) && eq(r._woBase, cache._woBase);
+});
+t('백업 유지 · 복구 중 유저가 새로 바꾼 컬럼과 운동은 새 값', () => {
+  const backup = { water_cups: 5, weight: 70, ...log([own()], []) };
+  const before = { water_cups: 0, weight: null, ...log([own()], []) };
+  const after = { water_cups: 1, weight: null, ...log([own(), own('new')], []) };
+  const r = keepBackupEdits(backup, before, after);
+  return r.water_cups === 1 && r.weight === 70 && r.workouts.length === 2 && backup.workouts.length === 1;
 });
 
 // ───── 저장 진행 추적 ─────────────────────────────────

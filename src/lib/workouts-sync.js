@@ -68,6 +68,16 @@ export function restoreBackupWorkouts(backup, current) {
 }
 
 /**
+ * 시작 복구가 또 실패했을 때 다시 남길 백업. 복구는 운동 외 컬럼을 캐시 우선으로 저장하므로,
+ * 그대로 백업하면 원래 백업의 물·식단 편집이 사라진다. 복구 중 바뀐 컬럼과 운동만 새 값을 쓴다.
+ */
+export function keepBackupEdits(backup, before, after) {
+  const changed = Object.keys(after).filter((k) => JSON.stringify(after[k]) !== JSON.stringify(before[k]));
+  const updates = Object.fromEntries(changed.map((k) => [k, after[k]]));
+  return { ...backup, ...updates, workouts: after.workouts, _woBase: after._woBase };
+}
+
+/**
  * 날짜별 저장 진행 추적. 저장 중이거나, 조회를 시작한 뒤 저장이 끝난 날짜는
  * 그 조회 응답이 낡았으므로 캐시를 덮으면 안 된다.
  */
