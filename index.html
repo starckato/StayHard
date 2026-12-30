@@ -64,23 +64,23 @@
      외부 link 2개 제거 → render-blocking CSS 요청 -2. trainer.html 등은 여전히 link. -->
 <!-- Perf (2026-05-25): 남은 sync CSS 도 모두 async — splash 가 1.6s 가리는 동안 모두 로드 완료.
      FOUC 위험 거의 없음 + render-blocking 0 → splash 즉시 paint. -->
-<link href="/src/styles/states.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/components.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/icons.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="/src/styles/states.css?v=d01c2d62" rel="stylesheet"><link href="/src/styles/components.css?v=d01c2d62" rel="stylesheet"><link href="/src/styles/icons.css?v=d01c2d62" rel="stylesheet"></noscript>
+<link href="/src/styles/states.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/components.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/icons.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="/src/styles/states.css?v=511f7d1f" rel="stylesheet"><link href="/src/styles/components.css?v=511f7d1f" rel="stylesheet"><link href="/src/styles/icons.css?v=511f7d1f" rel="stylesheet"></noscript>
 <!-- Feature folder CSS — 한 폴더 = 한 기능 컨벤션 (ARCHITECTURE.md).
      Perf (2026-05-25): media="print" + onload swap 으로 async 로딩 → 초기 paint 차단 X.
      splash 가 1.6s+ 표시되므로 그 사이 모두 로드되어 FOUC 위험 거의 없음. -->
-<link href="/src/features/targets/targets.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dashboards/dash.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/cubes/cubes-ui.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/date-heatmap/date-heatmap.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dev-inspector/dev-inspector.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/water/water.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/sticky-header/sticky-header.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/status-band/status-band.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/mountain/mountain.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/workout-session/workout-session.css?v=d01c2d62" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/targets/targets.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dashboards/dash.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/cubes/cubes-ui.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/date-heatmap/date-heatmap.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dev-inspector/dev-inspector.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/water/water.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/sticky-header/sticky-header.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/status-band/status-band.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/mountain/mountain.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/workout-session/workout-session.css?v=511f7d1f" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* :root 토큰은 src/styles/tokens.{shared,dark}.css 로 이전됨 (Phase 0).
    index.html 은 다크 팔레트 사용. 추가 sub-palette (--radius-sm 등 legacy) 가
@@ -1500,7 +1500,7 @@ svg.bni-icon{color:inherit;transition:color .15s,transform .2s cubic-bezier(.2,.
      app.js bundle → supabase ESM 포함 (2026-05-25 perf), inline body scripts 가 의존하므로 sync. -->
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="/dist/app.js?v=d01c2d62"></script>
+<script src="/dist/app.js?v=511f7d1f"></script>
 
 <script>
   // QROK Splash — 앱 ready 까지 대기 후 fade out. 좌측 상단/중앙 loading 스피너 가림.
@@ -6994,7 +6994,13 @@ async function doSignOut(){
 window.doSignOut=doSignOut;
 
 // ── LOAD / SAVE ──
+// 다른 날짜(전날·오늘)를 읽어 캐시에 채워도 log 는 화면 날짜를 가리킨다 (C-020).
 async function loadLog(key,force=false){
+  const prevLog=log;
+  await _loadLogRaw(key,force);
+  if(key!==selectedKey&&window.pickVisibleLog)log=window.pickVisibleLog(logCache,selectedKey,prevLog);
+}
+async function _loadLogRaw(key,force=false){
   if(!force&&logCache[key]){log=logCache[key];return;}
   if(force&&(_dirtyKeys.has(key)||_saveInFlight)){log=logCache[key]||log;return;}
   // Timeout after 8s to prevent infinite loading
@@ -9128,6 +9134,7 @@ function buildSlider(){
   btn.classList.toggle('is-today',selectedKey===TODAY);
 }
 async function selectDay(d,k){
+  const backDate=selectedDate,backKey=selectedKey;
   selectedDate=d;selectedKey=k;_perfectDayShown=false;
   const prev=new Date(d);prev.setDate(prev.getDate()-1);const prevKey=dkey(prev);
   const cached=logCache[k];
@@ -9143,11 +9150,21 @@ async function selectDay(d,k){
   }
   // 캐시 없음 → 로딩 표시 후 fetch
   show('loading');
+  let failed=false;
   try{await Promise.all([loadLog(k,true),logCache[prevKey]?null:loadLog(prevKey)]);}catch(e){
     console.warn('loadLog failed',e);
-    showToast('데이터 불러오기 실패 — 다시 탭해주세요');
+    failed=true;
   }
-  finally{hide('loading');buildSlider();renderRoutine();}
+  finally{
+    // 못 읽은 날짜에 머물면 이전 날짜 기록이 그 날짜로 저장된다 → 이동 전 날짜로 복귀 (C-020).
+    if(!logCache[k]&&selectedKey===k){
+      failed=true;
+      const rk=window.pickReturnKey?.(logCache,backKey,TODAY);
+      if(rk){selectedDate=rk===backKey?backDate:new Date(now);selectedKey=rk;log=logCache[rk];}
+    }
+    if(failed)showToast('데이터 불러오기 실패 — 다시 탭해주세요');
+    hide('loading');buildSlider();renderRoutine();
+  }
 }
 async function jumpToToday(){
   const alreadyToday=selectedKey===TODAY;

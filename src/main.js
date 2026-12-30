@@ -10,6 +10,7 @@ import * as analytics from './lib/analytics.js';
 import * as mealPhoto from './lib/meal-photo.js';
 import * as cheat from './lib/cheat.js';
 import * as volume from './lib/volume.js';  // 볼륨 단일 정의 — inline 코드가 window.dayVolume/sessionVolume 사용
+import * as visibleLog from './lib/visible-log.js';  // 화면 날짜 log 선택 — loadLog/selectDay 가 사용
 
 import * as toast from './ui/toast.js';
 
@@ -74,6 +75,7 @@ if (__DEV__) {
   import('./features/metrics/tests.js');
   import('./features/mandatory/tests.js');
   import('./features/status-band/tests.js');
+  import('./lib/visible-log.tests.js');
   import('./tests/run-all.js');
 }
 import * as cubesUiEvents from './features/cubes/ui-events.js';
@@ -86,7 +88,7 @@ import './features/dev-inspector/index.js';
 
 Object.assign(
   window,
-  date, tier, icons, env, analytics, mealPhoto, cheat, volume, toast,
+  date, tier, icons, env, analytics, mealPhoto, cheat, volume, visibleLog, toast,
   scoreEvents, mottos, exercises, muscle, rewardMessages, pushupCV,
   stats, onboarding, weight, rewards, dateHeatmap,
   targets, cubesUiEvents, water, stickyHeader, statusBand
