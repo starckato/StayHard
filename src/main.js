@@ -68,6 +68,7 @@ if (__DEV__) {
   import('./lib/cheat.tests.js');
   import('./lib/tier.tests.js');
   import('./lib/date.tests.js');
+  import('./lib/import-merge.tests.js');
   import('./features/activation/first-cube.tests.js');
   import('./features/notif/opt-in-scheduler.tests.js');
   import('./features/volume-delta/tests.js');
