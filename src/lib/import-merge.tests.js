@@ -21,6 +21,10 @@ t('ids · null·빈 기록·null 항목 → 빈 목록',
   () => same(importedWorkoutIds(null), []) && same(importedWorkoutIds(undefined), [])
      && same(importedWorkoutIds({}), []) && same(importedWorkoutIds({ workouts: [null, gym()], _loadedSnap: null }), []));
 
+t('ids · 요청 전 서버 목록을 주면 함께 센다 — 캐시에서 이미 지운 활동 포함',
+  () => same(importedWorkoutIds({ workouts: [gym(), run('A')] }, [run('OLD'), run('A'), gym(), null]), ['A', 'OLD'])
+     && same(importedWorkoutIds(null, [run('OLD')]), ['OLD']) && same(importedWorkoutIds({ workouts: [run('A')] }, null), ['A']));
+
 // ───── mergeImportedWorkouts ─────────────────────────
 t('merge · 새 항목만 맨 뒤, 기존 순서와 객체 그대로', () => {
   const log = { workouts: [gym(), run('A', { meta: '편집함' })] };
@@ -39,6 +43,12 @@ t('merge · 유저가 지운 id 는 되살리지 않음 — _loadedSnap',
 
 t('merge · 유저가 지운 id 는 되살리지 않음 — _woBase',
   () => mergeImportedWorkouts({ workouts: [], _woBase: [run('A')] }, [run('A')], []) === null);
+
+t('merge · 기준값 없이 저장 대기 중인 삭제도 요청 전 서버 목록이 있으면 유지', () => {
+  const log = { workouts: [gym()] }; // 부팅 미리읽기로 만든 캐시 — _loadedSnap 없음, OLD 는 방금 지움
+  const before = importedWorkoutIds(log, [gym(), run('OLD')]);
+  return ids(mergeImportedWorkouts(log, [gym(), run('OLD'), run('N')], before).workouts) === '헬스,N';
+});
 
 t('merge · _srcId 없는 서버 항목과 null 항목 무시',
   () => ids(mergeImportedWorkouts({ workouts: [] }, [gym(), null, run('N')], []).workouts) === 'N');
