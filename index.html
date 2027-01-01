@@ -64,23 +64,23 @@
      외부 link 2개 제거 → render-blocking CSS 요청 -2. trainer.html 등은 여전히 link. -->
 <!-- Perf (2026-05-25): 남은 sync CSS 도 모두 async — splash 가 1.6s 가리는 동안 모두 로드 완료.
      FOUC 위험 거의 없음 + render-blocking 0 → splash 즉시 paint. -->
-<link href="/src/styles/states.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/components.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/styles/icons.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="/src/styles/states.css?v=4409d8b0" rel="stylesheet"><link href="/src/styles/components.css?v=4409d8b0" rel="stylesheet"><link href="/src/styles/icons.css?v=4409d8b0" rel="stylesheet"></noscript>
+<link href="/src/styles/states.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/components.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/styles/icons.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="/src/styles/states.css?v=e82e2386" rel="stylesheet"><link href="/src/styles/components.css?v=e82e2386" rel="stylesheet"><link href="/src/styles/icons.css?v=e82e2386" rel="stylesheet"></noscript>
 <!-- Feature folder CSS — 한 폴더 = 한 기능 컨벤션 (ARCHITECTURE.md).
      Perf (2026-05-25): media="print" + onload swap 으로 async 로딩 → 초기 paint 차단 X.
      splash 가 1.6s+ 표시되므로 그 사이 모두 로드되어 FOUC 위험 거의 없음. -->
-<link href="/src/features/targets/targets.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dashboards/dash.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/cubes/cubes-ui.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/date-heatmap/date-heatmap.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/dev-inspector/dev-inspector.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/water/water.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/sticky-header/sticky-header.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/status-band/status-band.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/mountain/mountain.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="/src/features/workout-session/workout-session.css?v=4409d8b0" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/targets/targets.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dashboards/dash.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/cubes/cubes-ui.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/date-heatmap/date-heatmap.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/dev-inspector/dev-inspector.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/water/water.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/sticky-header/sticky-header.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/status-band/status-band.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/mountain/mountain.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="/src/features/workout-session/workout-session.css?v=e82e2386" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* :root 토큰은 src/styles/tokens.{shared,dark}.css 로 이전됨 (Phase 0).
    index.html 은 다크 팔레트 사용. 추가 sub-palette (--radius-sm 등 legacy) 가
@@ -1500,7 +1500,7 @@ svg.bni-icon{color:inherit;transition:color .15s,transform .2s cubic-bezier(.2,.
      app.js bundle → supabase ESM 포함 (2026-05-25 perf), inline body scripts 가 의존하므로 sync. -->
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<script src="/dist/app.js?v=4409d8b0"></script>
+<script src="/dist/app.js?v=e82e2386"></script>
 
 <script>
   // QROK Splash — 앱 ready 까지 대기 후 fade out. 좌측 상단/중앙 loading 스피너 가림.
@@ -6597,6 +6597,7 @@ async function _prefetchWeekLogs(){
           mandatory:(d.mandatory&&d.mandatory.length>0)?d.mandatory:(existing?.mandatory||[]),
           targets:d.targets||[],
           _ptsLog:existing?._ptsLog||d.points_log||[],
+          _loadedSnap:{workouts:JSON.parse(JSON.stringify(d.workouts||[]))}, // 방금 지운 활동과 앱이 못 본 활동을 구분하는 기준값 (C-022)
           cubes:d.cubes||existing?.cubes||null
         };
       });
@@ -17155,15 +17156,9 @@ async function readServerWorkouts(uid,day){
   if(res.error)throw new Error(res.error.message);
   return res.data&&res.data.workouts;
 }
-// 가져오기 요청 전 상태 — mergeTodayImports 의 비교 기준. 요청을 보내기 전에 끝나야 한다.
-// 저장 안 된 편집이 있으면 서버 목록도 센다 — 방금 지운 활동을 새 활동으로 보고 되살리지 않게
-async function markTodayImports(){
-  const day=TODAY,uid=CU&&CU.id,ids=importedWorkoutIds(logCache[day]);
-  const isUnsaved=_dirtyKeys.has(day)||_saveInFlight||!!localStorage.getItem('pendingSave_'+day);
-  if(!uid||!isUnsaved)return{uid,ids};
-  try{return{uid,ids:[...ids,...importedWorkoutIds(null,await readServerWorkouts(uid,day))]};}
-  catch(e){console.warn('[import-merge] 요청 전 조회 실패',e);return{uid,ids};} // 캐시 기준으로 진행 — 새 활동 유실보다 낫다
-}
+// 가져오기 요청 전 상태 — mergeTodayImports 의 비교 기준. 요청을 보내기 전에 부른다.
+// 서버 목록은 세지 않는다 — 앱이 아직 못 본 활동을 아는 것으로 세면 이어지는 저장이 지운다
+function markTodayImports(){return{uid:CU&&CU.id,ids:importedWorkoutIds(logCache[TODAY])};}
 // 가져온 뒤 서버의 새 활동만 오늘 캐시에 덧붙인다. 캐시를 지우거나 교체하지 않는다 — 저장 대기 편집 보존 (C-022)
 async function mergeTodayImports(before){
   const day=TODAY,isSaving=()=>_dirtyKeys.has(day)||_saveInFlight;
@@ -17193,13 +17188,13 @@ async function mergeTodayImports(before){
 // 앱 실행 시 자동 동기화 — 30분 스로틀, 실패는 조용히
 async function stravaSyncOnBoot(force){
   if(!CU||!CU.id)return;
+  const before=markTodayImports();
   try{
     const key='strava_last_sync_call_'+CU.id;
     if(!force){
       const last=parseInt(localStorage.getItem(key)||'0');
       if(Date.now()-last<STRAVA_SYNC_THROTTLE_MIN*60000)return;
     }
-    const before=await markTodayImports();
     const h=await _stravaAuthHeader();
     if(!h)return;
     localStorage.setItem(key,String(Date.now()));
@@ -17215,13 +17210,12 @@ async function stravaSyncOnBoot(force){
 async function importActivityFiles(fileList){
   const files=[...(fileList||[])];
   if(!files.length)return;
-  const marking=markTodayImports();
+  const before=markTodayImports();
   const h=await _stravaAuthHeader();
   if(!h){showToast('로그인이 필요해요');return;}
   const st=document.getElementById('actfile-status');
   const btn=document.getElementById('actfile-btn');
   if(btn)btn.disabled=true;
-  const before=await marking;
   let totalImported=0,totalSkipped=0,failed=0;
   for(let i=0;i<files.length;i++){
     const f=files[i];

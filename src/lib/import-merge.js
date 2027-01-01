@@ -6,13 +6,10 @@
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 
-/**
- * 기록과 기준값에 있는 가져온 활동의 _srcId 목록 (중복 제거).
- * @param {object[]} [serverWorkouts] 요청 전에 읽은 서버 workouts. 캐시에서 지웠지만 아직 저장되지 않은 활동을 알아낸다.
- */
-export function importedWorkoutIds(log, serverWorkouts) {
+/** 기록과 기준값에 있는 가져온 활동의 _srcId 목록 (중복 제거). */
+export function importedWorkoutIds(log) {
   const { workouts, _loadedSnap, _woBase } = log || {};
-  const all = [workouts, _loadedSnap && _loadedSnap.workouts, _woBase, serverWorkouts].flatMap((list) => list || []);
+  const all = [workouts, _loadedSnap && _loadedSnap.workouts, _woBase].flatMap((list) => list || []);
   return [...new Set(all.map((w) => w && w._srcId).filter(Boolean))];
 }
 
